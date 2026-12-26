@@ -1,0 +1,4 @@
+qa/
+work*/
+*.log
+.DS_Store

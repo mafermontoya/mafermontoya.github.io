@@ -1,0 +1,55 @@
+{
+ "total_videos": 5,
+ "total_duration_s": 247.767,
+ "mean_cuts_per_min": 29.519,
+ "mean_avg_shot_s": 2.116,
+ "mean_face_on_screen_pct": 35.321,
+ "mean_first_cut_s": 2.347,
+ "videos": [
+  {
+   "slug": "iphone",
+   "duration_s": 59.6,
+   "cuts_per_min": 20.134,
+   "avg_shot_s": 2.838,
+   "face_on_screen_pct": 42.953,
+   "first_cut_s": 0.867,
+   "integrated_lufs": -14.0
+  },
+  {
+   "slug": "refri",
+   "duration_s": 46.333,
+   "cuts_per_min": 36.259,
+   "avg_shot_s": 1.598,
+   "face_on_screen_pct": 39.655,
+   "first_cut_s": 3.9,
+   "integrated_lufs": -14.0
+  },
+  {
+   "slug": "camara",
+   "duration_s": 56.967,
+   "cuts_per_min": 27.384,
+   "avg_shot_s": 2.11,
+   "face_on_screen_pct": 37.544,
+   "first_cut_s": 5.1,
+   "integrated_lufs": -14.0
+  },
+  {
+   "slug": "maps",
+   "duration_s": 42.8,
+   "cuts_per_min": 21.028,
+   "avg_shot_s": 2.675,
+   "face_on_screen_pct": 11.215,
+   "first_cut_s": 1.367,
+   "integrated_lufs": -14.0
+  },
+  {
+   "slug": "banco",
+   "duration_s": 42.067,
+   "cuts_per_min": 42.789,
+   "avg_shot_s": 1.357,
+   "face_on_screen_pct": 45.238,
+   "first_cut_s": 0.5,
+   "integrated_lufs": -14.0
+  }
+ ]
+}
