@@ -11,7 +11,7 @@
   --wrap:1240px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{display:block;max-width:100%}
 a{color:inherit}
@@ -36,7 +36,7 @@ em{font-style:italic}
   background:rgba(20,16,24,.55);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
   transition:background .4s,border-color .4s}
 .nav.scrolled{background:rgba(14,10,18,.78);border-color:var(--line2)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 17px/1 var(--sans);letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:10px;padding:9px 0;text-decoration:none;font:500 17px/1 var(--sans);letter-spacing:-.01em}
 .brand-sub{color:var(--rose)}
 .brand-rose{width:26px;height:26px;overflow:visible}
 .brand-rose path{fill:none;stroke:var(--rose);stroke-width:.06;stroke-linejoin:round}
@@ -182,7 +182,7 @@ em{font-style:italic}
 .ana-tabs button[aria-selected="true"]{background:rgba(246,239,234,.08);color:var(--ink);border-color:var(--faint)}
 .ana-grid{display:grid;grid-template-columns:290px 1fr;gap:56px;align-items:start}
 .phone-ana{width:100%}
-.sound{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;background:rgba(14,10,18,.6);border:1px solid var(--line2);display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:2}
+.sound{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:rgba(14,10,18,.6);border:1px solid var(--line2);display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:2}
 .sound svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sound .spk{fill:var(--ink)}
 .sound .wave{display:none}.sound.on .wave{display:inline}.sound.on .mute{display:none}
@@ -265,6 +265,8 @@ em{font-style:italic}
 .contact .sub{margin-inline:auto;max-width:520px;margin-top:28px;text-wrap:balance}
 .mail{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:40px}
 .mail-link{font:italic 400 clamp(24px,3.4vw,44px)/1.1 var(--serif);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:4px;transition:border-color .3s,color .3s;overflow-wrap:anywhere}
+.mail-link{position:relative}
+.mail-link::after{content:"";position:absolute;inset:-8px -4px}
 .mail-link:hover{color:var(--rose);border-color:var(--rose)}
 .copied{background:var(--ink)!important;color:var(--bg)!important}
 
@@ -397,7 +399,6 @@ body.lock{overflow:hidden}
 @media (max-width:900px){
   .viewer-close{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:5}
   .viewer-box{gap:12px}
-  .grid-work .card[data-demo="1"]:last-child:nth-child(odd){display:none}
 }
 @media (max-width:600px){
   .hero-grid{gap:0}
@@ -428,7 +429,6 @@ body.lock{overflow:hidden}
   .ana-axis{order:2}
   .ana-kpis{order:3;margin:26px 0 0}
   .ana-panel .note{order:4}
-  #anaSvg{height:280px}
   .ana-labels{display:block;width:100%;pointer-events:none}
   .ana-labels span{top:var(--t)!important;transform:translateY(calc(-100% - 1px));font-size:9.5px;line-height:1;color:var(--mute);white-space:nowrap}
   .ana-labels span b{display:inline;margin-left:6px;font-size:9px}
@@ -442,6 +442,16 @@ body.lock{overflow:hidden}
   .svc p{font-size:13.5px}
   .code{white-space:pre;word-break:normal;overflow-x:auto}
   .foot-inner{flex-direction:column;align-items:center;text-align:center;text-wrap:balance}
+  .ana-tip{top:-34px}
+  #anaSvg{height:290px}
+  .theorems .theorem.reveal,.svc-grid .svc.reveal{opacity:1;transform:none}
+  .code{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .tile-bot .cat .fmt{display:none}
+  .vidx{display:none}
+  .vnav .kicker{font-size:10.5px;letter-spacing:.06em}
+}
+@media (max-width:900px){
+  html:lang(es-MX) .vcap{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

@@ -140,9 +140,13 @@
 
   /* ---------- tarjetas ---------- */
   let filter = 'all';
+  const twoCols = matchMedia('(max-width:900px)');
+  twoCols.addEventListener('change', () => { renderFilters(); renderCards(); });
   function cardList() {
     const list = VIDEOS.map((v, i) => ({v, n: i + 1, demo: false}));
     if (PF.showDemoRepeats) PF.repeats.forEach(s => BY[s] && list.push({v: BY[s], n: list.length + 1, demo: true}));
+    // en 2 columnas, que la última fila no quede con una sola tarjeta de relleno
+    if (list.length % 2 && list[list.length - 1].demo && twoCols.matches) list.pop();
     return list;
   }
   function renderFilters() {
@@ -172,7 +176,7 @@
           <div class="tile-top"><span class="mono">${String(n).padStart(2, '0')}</span>${dur ? `<span class="mono">${dur}</span>` : ''}</div>
           <span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
           <div class="tile-bot">
-            <p class="cat mono">${esc(L(PF.cats[v.cat]))} · ${esc(L(v.fmt))}</p>
+            <p class="cat mono">${esc(L(PF.cats[v.cat]))}<span class="fmt"> · ${esc(L(v.fmt))}</span></p>
             <h3>${esc(L(v.title))}</h3>
             <p class="stats mono">${cpm}${shot}</p>
           </div>
@@ -538,7 +542,9 @@
     const show = e => {
       const {p, t, b} = svgT(e);
       AN.tip.textContent = tipFor(t);
-      AN.tip.style.left = (AN.svg.offsetLeft + p * b.width) + 'px';
+      const cb = AN.svg.parentNode.getBoundingClientRect();
+      const hw = AN.tip.offsetWidth / 2;
+      AN.tip.style.left = Math.min(Math.max(b.left - cb.left + p * b.width, hw), cb.width - hw) + 'px';
       AN.tip.style.opacity = 1;
       if (AN.hover) { AN.hover.setAttribute('x1', p * 1000); AN.hover.setAttribute('x2', p * 1000); AN.hover.setAttribute('opacity', 1); }
       if (drag) { AN.vid.currentTime = t; anaLoop(); }
