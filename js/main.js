@@ -23,26 +23,35 @@
 
   /* tarjetas */
   const bySlug = Object.fromEntries(PF.videos.map(v => [v.slug, v]));
+  let filter = 'all';
   function list() {
     const l = PF.videos.slice();
     if (PF.showDemoRepeats) PF.repeats.forEach(s => bySlug[s] && l.push(bySlug[s]));
-    return l;
+    return filter === 'all' ? l : l.filter(v => v.group === filter);
   }
   const grid = $('#grid');
   function renderCards() {
     grid.innerHTML = list().map((v, i) => `
-      <li class="card" style="transition-delay:${(i % 4) * 70}ms">
+      <li class="card" style="transition-delay:${(i % 3) * 70}ms">
         <button type="button" data-slug="${v.slug}" aria-label="${T('watch')}: ${I18N.pick(v.title)}">
           <div class="cover">
             <img src="assets/poster/${v.slug}_cover.jpg" alt="" width="720" height="900" loading="lazy" decoding="async">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
           </div>
           <p class="card-cat">${I18N.pick(PF.cats[v.cat])}</p>
-          <h3 class="card-title">${I18N.pick(v.title)}</h3>
+          <h3 class="card-title">${I18N.pick(v.short || v.title)}</h3>
         </button>
       </li>`).join('');
     grid.querySelectorAll('.card').forEach(watch);
   }
+  const tabs = $('#tabs');
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('button[data-f]');
+    if (!b || b.dataset.f === filter) return;
+    filter = b.dataset.f;
+    tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderCards();
+  });
   grid.addEventListener('click', e => {
     const b = e.target.closest('button[data-slug]');
     if (b) openViewer(b.dataset.slug, b);

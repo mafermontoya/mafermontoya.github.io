@@ -20,6 +20,9 @@
     'work.kicker': 'Portfolio',
     'work.title': 'My <em>work</em>',
     'work.sub': 'Scripted, filmed and edited by me. Tap a video to watch it with sound.',
+    'tab.all': 'All',
+    'tab.tech': 'Tech',
+    'tab.beauty': 'Beauty',
     'svc.kicker': 'Services',
     'svc.title': 'What I <em>do</em>',
     'svc.sub': 'Vertical content for TikTok, Reels, Shorts and ads, ready to post.',
@@ -44,7 +47,7 @@
     en: { copied: 'Copied!', watch: 'Watch video' }
   };
 
-  const ARIA = { 'aria.close': 'Close' };
+  const ARIA = { 'aria.close': 'Close', 'aria.filter': 'Filter videos' };
   const nodes = Array.from(document.querySelectorAll('[data-i18n]'));
   const ES = {};
   nodes.forEach(n => { ES[n.dataset.i18n] = n.innerHTML; });
