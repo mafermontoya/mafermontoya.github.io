@@ -2,7 +2,7 @@
    showDemoRepeats: true repite videos para ver cómo se vería el portafolio lleno.
    Cuando tengas más videos, ponlo en false y agrega los nuevos a `videos`. */
 window.PF = {
-  showDemoRepeats: true,
+  showDemoRepeats: false,
   repeats: ['iphone', 'refri', 'camara', 'banco'],
   email: 'mafer4bussiness@gmail.com',
   featured: 'refri',

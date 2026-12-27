@@ -1,348 +1,153 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mafer Montoya · Tech UGC</title>
-<meta name="description" content="Mafer Montoya: creadora UGC de tecnología. Videos de apps, IA y gadgets que se entienden, se sienten y se miden. Ciencia de Datos y Matemáticas @ Tec de Monterrey.">
+<title>Mafer Montoya · UGC Portfolio</title>
+<meta name="description" content="Mafer Montoya, creadora UGC de tecnología, belleza y lifestyle. Ciencia de Datos y Matemáticas en el Tec de Monterrey.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F7F0E8">
+<meta name="theme-color" content="#FAF6F0">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mafer Montoya · Tech UGC">
-<meta property="og:description" content="Contenido tech que se entiende, se siente y se mide. · Tech content people get, feel, and finish watching.">
+<meta property="og:title" content="Mafer Montoya · UGC Portfolio">
+<meta property="og:description" content="Tech · Beauty · Lifestyle">
 <meta property="og:url" content="https://mafermontoya.github.io/">
 <meta property="og:image" content="https://mafermontoya.github.io/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mafer Montoya · Tech UGC">
+<meta property="og:image:alt" content="Mafer Montoya · UGC Portfolio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mafermontoya.github.io/assets/img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/img/hero_cafe.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="progress" aria-hidden="true"><span></span></div>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Mafer Montoya">
-    <span class="brand-script">Mafer</span><span class="brand-caps">UGC</span>
-  </a>
-  <nav class="nav-links">
+  <a class="brand" href="#top">Mafer Montoya</a>
+  <nav class="nav-links" aria-label="Secciones">
     <a href="#about" data-i18n="nav.about">Sobre mí</a>
-    <a href="#work" data-i18n="nav.work">Portafolio</a>
-    <a href="#anatomy" data-i18n="nav.anatomy">Anatomía</a>
-    <a href="#method" data-i18n="nav.method">Método</a>
+    <a href="#work" data-i18n="nav.work">Trabajo</a>
     <a href="#services" data-i18n="nav.services">Servicios</a>
+    <a href="#contact" data-i18n="nav.contact">Contacto</a>
   </nav>
-  <div class="nav-right">
-    <div class="lang" role="group" aria-label="Idioma / Language">
-      <span class="lang-thumb" aria-hidden="true"></span>
-      <button type="button" data-lang="es" aria-pressed="true">ES</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    </div>
-    <a class="btn btn-small" href="#contact" data-i18n="nav.cta">Trabajemos</a>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
 </header>
 
 <main>
-<!-- HERO -->
+<!-- PORTADA -->
 <section class="hero" id="top">
-  <canvas id="rose" aria-hidden="true"></canvas>
-  <div class="hero-grid wrap">
-    <div class="hero-copy">
-      <p class="eyebrow reveal"><span class="pulse"></span><span data-i18n="hero.eyebrow">Creadora UGC · Tech, apps e IA · México</span></p>
-      <h1 class="name reveal" aria-label="Mafer Montoya"><span class="name-caps" aria-hidden="true">Mafer</span><span class="name-script" aria-hidden="true">Montoya</span></h1>
-      <p class="name-role reveal"><span data-i18n="hero.role">Tech UGC · Portafolio</span></p>
-      <p class="tagline reveal" data-i18n="hero.title">Contenido tech que se <em>entiende</em>, se <em>siente</em> y se <em>mide</em>.</p>
-      <p class="lead reveal" data-i18n="hero.lead">Estudio Ciencia de Datos y Matemáticas en el Tec de Monterrey y hago videos que explican apps, IA y gadgets como te lo contaría tu amiga: sin tecnicismos y con cada paso en pantalla.</p>
-      <div class="hero-cta reveal">
-        <a class="btn" href="#work"><span data-i18n="hero.cta1">Ver mis videos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">Trabajemos juntos :-)</a>
-      </div>
-    </div>
-    <div class="hero-visual reveal">
-      <div class="collage">
-        <figure class="ph ph-hero"><img src="assets/img/me_hero.jpg" alt="Mafer Montoya con micrófono en su estudio" width="1000" height="1250" fetchpriority="high" decoding="async"><figcaption class="ph-cap"><span data-i18n="hero.cap">en el set</span> <i aria-hidden="true">✦</i></figcaption></figure>
-        <div class="phone phone-hero">
-          <div class="screen">
-            <video id="heroReel" autoplay muted loop playsinline preload="auto" poster="assets/reel/sizzle_poster.jpg">
-              <source src="assets/reel/sizzle.mp4" type="video/mp4">
-            </video>
-          </div>
-          <span class="island" aria-hidden="true"></span>
-        </div>
-        <span class="sticker st-data"><i aria-hidden="true">✦</i><span data-i18n="st.data">Ciencia de Datos y Matemáticas · Tec</span></span>
-        <span class="sticker st-hook mono"><b class="nw">t&nbsp;=&nbsp;0.0&nbsp;s</b> <span data-i18n="anno.hook">el gancho arranca en&nbsp;el&nbsp;cuadro&nbsp;1</span></span>
-        <p class="eq-cap mono"><span data-i18n="fig.1">fig. 1 —</span> <span id="eq">r(θ) = cos(5θ/4)</span></p>
-      </div>
+  <picture>
+    <source media="(max-width: 760px)" srcset="assets/img/hero_cafe_m.jpg" width="1320" height="1882">
+    <img class="hero-img" src="assets/img/hero_cafe.jpg" alt="Mafer Montoya en una cafetería con su laptop" width="1672" height="941" fetchpriority="high">
+  </picture>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="hero-name">Mafer Montoya</p>
+    <h1 class="hero-title"><span class="hero-ugc">UGC</span><span class="hero-port" data-i18n="hero.port">Portafolio</span></h1>
+    <p class="hero-tags" data-i18n="hero.tags">Tech · Belleza · Lifestyle</p>
+    <div class="hero-cta">
+      <a class="btn btn-light" href="#work" data-i18n="hero.cta">Ver mi trabajo</a>
     </div>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" data-i18n="marquee">
-    <span>Apps</span><i>✦</i><span>Inteligencia artificial</span><i>✦</i><span>Smartphones</span><i>✦</i><span>Fintech</span><i>✦</i><span>Fotografía móvil</span><i>✦</i><span>Navegación</span><i>✦</i><span>Productividad</span><i>✦</i><span>Gadgets</span><i>✦</i><span>Estudio</span><i>✦</i>
-  </div>
-</div>
-
-<!-- ABOUT -->
+<!-- SOBRE MÍ -->
 <section class="section about" id="about">
   <div class="wrap about-grid">
-    <div class="about-photos reveal">
-      <figure class="ph ph-about"><img src="assets/img/me_about.jpg" alt="Mafer Montoya en una cafetería con un capuchino" width="900" height="1125" loading="lazy" decoding="async"></figure>
-      <figure class="polaroid pol-desk"><img src="assets/img/me_desk.jpg" alt="Mafer Montoya trabajando en su laptop" width="720" height="720" loading="lazy" decoding="async"><figcaption data-i18n="about.cap">modo edición</figcaption></figure>
-      <span class="sticker st-about mono">n = 1</span>
-    </div>
+    <figure class="arch reveal"><img src="assets/img/me_about.jpg" alt="Retrato de Mafer Montoya" width="1000" height="1250" loading="lazy" decoding="async"></figure>
     <div class="about-copy">
-      <p class="kicker mono reveal">01 — <span data-i18n="about.kicker">Sobre mí</span></p>
+      <p class="kicker reveal" data-i18n="about.kicker">Sobre mí</p>
       <h2 class="h2 reveal" data-i18n="about.title">Hola, soy <em>Mafer</em></h2>
-      <p class="reveal" data-i18n="about.p1">Estudio Ciencia de Datos y Matemáticas en el Tec de Monterrey. De día analizo datos; de noche convierto cosas complicadas en videos de 40 segundos que cualquiera entiende.</p>
-      <p class="reveal" data-i18n="about.p2">Me encanta ese momento en que la tecnología se vuelve útil de verdad: la app que te ahorra dinero, el truco que te ahorra tiempo, la IA que te resuelve la cena. Creo en español para México, Latinoamérica y la comunidad hispana en EE. UU.</p>
-      <dl class="kpis reveal">
-        <div><dt data-i18n="kpi.first">primer corte (promedio)</dt><dd><span class="num" data-stat="first_cut_s" data-dec="1">0.0</span><small>s</small></dd></div>
-        <div><dt data-i18n="kpi.cpm">cortes por minuto</dt><dd><span class="num" data-stat="cuts_per_min" data-dec="0">0</span></dd></div>
-        <div><dt data-i18n="kpi.shot">duración media de toma</dt><dd><span class="num" data-stat="avg_shot_s" data-dec="1">0.0</span><small>s</small></dd></div>
-        <div><dt data-i18n="kpi.inhouse">guion + edición in‑house</dt><dd><span class="num" data-static="100">100</span><small>%</small></dd></div>
+      <p class="body reveal" data-i18n="about.p1">Creo videos UGC de tecnología, belleza y lifestyle: cortos, honestos y fáciles de entender. Muestro cómo se usa un producto en la vida real, paso a paso, como se lo contaría a una amiga.</p>
+      <p class="body reveal" data-i18n="about.p2">Estudio Ciencia de Datos y Matemáticas en el Tec&nbsp;de&nbsp;Monterrey, así que cada video tiene estructura: un gancho claro, una sola idea y cada paso en pantalla.</p>
+      <dl class="facts reveal">
+        <div><dt data-i18n="f.study.k">Estudio</dt><dd data-i18n="f.study.v">Ciencia de Datos y Matemáticas<br>Tec&nbsp;de&nbsp;Monterrey</dd></div>
+        <div><dt data-i18n="f.fmt.k">Formatos</dt><dd data-i18n="f.fmt.v">TikTok · Reels · Shorts · Anuncios</dd></div>
+        <div><dt data-i18n="f.base.k">Base</dt><dd data-i18n="f.base.v">México</dd></div>
       </dl>
     </div>
   </div>
 </section>
 
-<!-- WORK -->
+<!-- TRABAJO -->
 <section class="section work" id="work">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="kicker mono">02 — <span data-i18n="work.kicker">Portafolio</span></p>
-      <h2 class="h2" data-i18n="work.title">Videos que se <em>entienden</em></h2>
-      <p class="sub" data-i18n="work.sub">Guion, grabación y edición hechos por mí. Pasa el cursor (o toca) para ver un adelanto; dale clic para verlo completo, con sonido y transcripción.</p>
-    </div>
-    <div class="filters reveal" id="filters" role="tablist"></div>
-    <div class="grid-work" id="grid"></div>
+    <header class="sec-head">
+      <p class="kicker reveal" data-i18n="work.kicker">Portafolio</p>
+      <h2 class="h2 reveal" data-i18n="work.title">Mi <em>trabajo</em></h2>
+      <p class="sec-sub reveal" data-i18n="work.sub">Guion, grabación y edición hechos por mí. Toca un video para verlo con sonido.</p>
+    </header>
+    <ul class="grid" id="grid"></ul>
   </div>
 </section>
 
-<!-- ANATOMY -->
-<section class="section anatomy" id="anatomy">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="kicker mono">03 — <span data-i18n="ana.kicker">Anatomía de un video</span></p>
-      <h2 class="h2" data-i18n="ana.title">Cada segundo tiene una <em>razón</em></h2>
-      <p class="sub" data-i18n="ana.sub">Medí mis propios videos con visión por computadora y análisis de audio. Así se ve la estructura por dentro: dónde cambia la toma, cuánto se mueve la imagen, cuándo hablo y cuándo salgo a cuadro.</p>
-    </div>
-    <div class="ana-tabs reveal" id="anaTabs" role="tablist"></div>
-    <div class="ana-grid reveal">
-      <div class="ana-media">
-        <div class="phone phone-ana">
-          <div class="screen">
-            <video id="anaVideo" muted playsinline loop preload="metadata"></video>
-            <button class="sound" id="anaSound" type="button" data-i18n-aria="aria.sound" aria-label="sonido"><svg viewBox="0 0 24 24"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg></button>
-          </div>
-          <span class="island" aria-hidden="true"></span>
-        </div>
-      </div>
-      <div class="ana-panel">
-        <div class="ana-kpis" id="anaKpis"></div>
-        <div class="ana-chart">
-          <svg id="anaSvg" viewBox="0 0 1000 330" preserveAspectRatio="none" role="img" aria-label="timeline"></svg>
-          <div class="ana-labels mono" id="anaLabels"></div>
-          <div class="ana-tip mono" id="anaTip"></div>
-        </div>
-        <div class="ana-axis mono" id="anaAxis"></div>
-        <p class="note mono" data-i18n="ana.note">* Datos reales, medidos cuadro por cuadro: cortes con detección de escena (ffmpeg), cara en pantalla con YuNet (OpenCV), movimiento por diferencia entre cuadros y voz por energía RMS. Toca la gráfica para saltar a ese segundo.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- METHOD -->
-<section class="section method" id="method">
-  <div class="wrap">
-    <div class="method-head">
-      <div class="section-head reveal">
-        <p class="kicker mono">04 — <span data-i18n="method.kicker">Método</span></p>
-        <h2 class="h2" data-i18n="method.title">Pienso como analista, hablo como tu <em>amiga</em></h2>
-      </div>
-      <pre class="code reveal" aria-label="code"><code id="codeBlock"></code></pre>
-    </div>
-    <div class="theorems">
-      <article class="theorem reveal">
-        <p class="th-label"><b data-i18n="th1.n">Teorema 1</b> <span data-i18n="th1.of">(del gancho)</span></p>
-        <p class="th-stmt" data-i18n="th1.s">Todo gancho es una hipótesis.</p>
-        <p class="proof" data-i18n="th1.p"><i>Demostración.</i> Por eso cada video lleva tres arranques distintos: los pruebas en anuncios y el dato decide cuál se queda.</p>
-        <span class="qed" aria-hidden="true">q.e.d.</span>
-      </article>
-      <article class="theorem reveal">
-        <p class="th-label"><b data-i18n="th2.n">Lema 2</b> <span data-i18n="th2.of">(de la claridad)</span></p>
-        <p class="th-stmt" data-i18n="th2.s">Si no se entiende sin sonido, no se entiende.</p>
-        <p class="proof" data-i18n="th2.p"><i>Demostración.</i> Subtítulos, zoom a cada botón y un paso por toma: tu app se ve fácil aunque la vean en silencio en el camión.</p>
-        <span class="qed" aria-hidden="true">q.e.d.</span>
-      </article>
-      <article class="theorem reveal">
-        <p class="th-label"><b data-i18n="th3.n">Corolario 3</b> <span data-i18n="th3.of">(de la verificación)</span></p>
-        <p class="th-stmt" data-i18n="th3.s">Ningún paso sale sin probarlo.</p>
-        <p class="proof" data-i18n="th3.p"><i>Demostración.</i> Cada ruta de menú la pruebo en mi cel y la comparo con la ayuda oficial antes de grabar. Cero tutoriales que fallen.</p>
-        <span class="qed" aria-hidden="true">q.e.d.</span>
-      </article>
-      <article class="theorem reveal">
-        <p class="th-label"><b data-i18n="th4.n">Axioma 4</b> <span data-i18n="th4.of">(de la producción)</span></p>
-        <p class="th-stmt" data-i18n="th4.s">Todo se hace in-house.</p>
-        <p class="proof" data-i18n="th4.p"><i>Demostración.</i> Guion, grabación, edición, animaciones, diseño sonoro y subtítulos: un solo punto de contacto y un estilo consistente.</p>
-        <span class="qed" aria-hidden="true">q.e.d.</span>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
+<!-- SERVICIOS -->
 <section class="section services" id="services">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="kicker mono">05 — <span data-i18n="svc.kicker">Servicios</span></p>
-      <h2 class="h2" data-i18n="svc.title">Lo que te <em>llevas</em></h2>
-      <p class="sub" data-i18n="svc.sub">Paquetes a la medida de tu campaña. Cuéntame qué necesitas y te mando una propuesta.</p>
+  <div class="wrap svc-grid">
+    <div class="svc-side">
+      <p class="kicker reveal" data-i18n="svc.kicker">Servicios</p>
+      <h2 class="h2 reveal" data-i18n="svc.title">Lo que <em>hago</em></h2>
+      <p class="body reveal" data-i18n="svc.sub">Contenido vertical para TikTok, Reels, Shorts y anuncios, listo para publicar.</p>
+      <figure class="svc-ph reveal"><img src="assets/img/me_studio.jpg" alt="Mafer Montoya grabando en su estudio" width="1200" height="900" loading="lazy" decoding="async"></figure>
     </div>
-    <div class="svc-grid">
-      <article class="svc reveal">
-        <span class="svc-i mono">f(x)</span>
-        <h3 data-i18n="svc1.t">Videos UGC 9:16</h3>
-        <p data-i18n="svc1.d">Tutorial, recorrido por tu app, problema&nbsp;→ solución, unboxing, POV y storytime. De 15 a 60 segundos.</p>
-      </article>
-      <article class="svc reveal">
-        <span class="svc-i mono">H₁ H₂ H₃</span>
-        <h3 data-i18n="svc2.t">Tres ganchos por video</h3>
-        <p data-i18n="svc2.d">El mismo video con tres arranques distintos, listos para probar en anuncios.</p>
-      </article>
-      <article class="svc reveal">
-        <span class="svc-i mono">v₁ v₂ v₃</span>
-        <h3 data-i18n="svc3.t">Todas las versiones</h3>
-        <p data-i18n="svc3.d">Con música, sin música (para poner el sonido en tendencia) y sin subtítulos para tu equipo.</p>
-      </article>
-      <article class="svc reveal">
-        <span class="svc-i mono">raw</span>
-        <h3 data-i18n="svc4.t">Material crudo</h3>
-        <p data-i18n="svc4.d">Tomas originales y grabaciones de pantalla, por si tu equipo quiere hacer más cortes.</p>
-      </article>
-      <article class="svc reveal">
-        <span class="svc-i mono">∂/∂t</span>
-        <h3 data-i18n="svc5.t">Guion investigado</h3>
-        <p data-i18n="svc5.d">Investigo, verifico cada dato y escribo el guion. Tú lo apruebas antes de que grabe.</p>
-      </article>
-      <article class="svc reveal">
-        <span class="svc-i mono">sin ωt</span>
-        <h3 data-i18n="svc6.t">Animación y sonido</h3>
-        <p data-i18n="svc6.d">Pantallas animadas, zoom a botones, efectos de sonido y gráficas cuando hay números que contar.</p>
-      </article>
-    </div>
-    <ul class="chips reveal" data-i18n-aria="aria.platforms" aria-label="plataformas">
-      <li>TikTok</li><li>Instagram Reels</li><li>YouTube Shorts</li><li data-i18n="chip.ads">Anuncios 9:16</li><li data-i18n="chip.lang">Español MX / LATAM</li><li data-i18n="chip.us">Hispanos en EE. UU.</li>
-    </ul>
-    <p class="svc-cta reveal"><a class="btn" href="#contact"><span data-i18n="svc.cta">Pide tu propuesta</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="section process" id="process">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="kicker mono">06 — <span data-i18n="proc.kicker">Proceso</span></p>
-      <h2 class="h2" data-i18n="proc.title">Mi <em>proceso</em></h2>
-      <p class="sub" data-i18n="proc.sub">Un pipeline, como en ciencia de datos: cada paso tiene una entrada, una salida y una revisión.</p>
-    </div>
-    <figure class="banner reveal">
-      <img src="assets/img/me_studio.jpg" alt="Mafer Montoya grabando en su estudio" width="1600" height="900" loading="lazy" decoding="async">
-      <figcaption><span class="banner-script" data-i18n="proc.banner">detrás de cámara</span></figcaption>
-    </figure>
-    <ol class="pipeline reveal" id="pipeline">
-      <li><span class="node mono">01</span><b data-i18n="p1.t">Brief</b><small data-i18n="p1.d">tu objetivo y tu público</small></li>
-      <li><span class="node mono">02</span><b data-i18n="p2.t">Investigación</b><small data-i18n="p2.d">pruebo la app y verifico cada dato</small></li>
-      <li><span class="node mono">03</span><b data-i18n="p3.t">Guion + 3 ganchos</b><small data-i18n="p3.d">tú lo apruebas</small></li>
-      <li><span class="node mono">04</span><b data-i18n="p4.t">Grabación</b><small data-i18n="p4.d">a cámara + pantalla</small></li>
-      <li><span class="node mono">05</span><b data-i18n="p5.t">Edición</b><small data-i18n="p5.d">animación, sonido, subtítulos</small></li>
-      <li><span class="node mono">06</span><b data-i18n="p6.t">Entrega</b><small data-i18n="p6.d">todas las versiones, listas para publicar</small></li>
+    <ol class="svc-list">
+      <li class="reveal"><span class="svc-n">01</span><div><h3 data-i18n="s1.t">Videos UGC</h3><p data-i18n="s1.p">Videos de 15 a 60 segundos que muestran tu producto en la vida real, con un gancho desde el primer segundo.</p></div></li>
+      <li class="reveal"><span class="svc-n">02</span><div><h3 data-i18n="s2.t">Demos y tutoriales</h3><p data-i18n="s2.p">Apps, gadgets y funciones explicadas paso a paso, con capturas y grabación de pantalla.</p></div></li>
+      <li class="reveal"><span class="svc-n">03</span><div><h3 data-i18n="s3.t">Belleza y lifestyle</h3><p data-i18n="s3.p">Reseñas, rutinas y primeras impresiones con un tono cercano y natural.</p></div></li>
+      <li class="reveal"><span class="svc-n">04</span><div><h3 data-i18n="s4.t">Guion y edición</h3><p data-i18n="s4.p">Escribo, grabo y edito. Entrego versiones con distintos ganchos y una sin música.</p></div></li>
     </ol>
-    <p class="loop mono reveal"><span class="loop-arrow" aria-hidden="true">↺</span> <span data-i18n="proc.loop">revisión: si algo no te convence, regresa a edición</span></p>
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- CONTACTO -->
 <section class="section contact" id="contact">
-  <div class="wrap contact-grid">
-    <div class="contact-inner">
-      <p class="kicker mono reveal">07 — <span data-i18n="ct.kicker">Contacto</span></p>
-      <h2 class="contact-title reveal" data-i18n="ct.title">Trabajemos <em>juntos</em></h2>
-      <p class="sub reveal" data-i18n="ct.sub">Cuéntame de tu marca, tu producto y tus fechas. Te respondo con ideas de gancho.</p>
+  <div class="wrap">
+    <div class="contact-copy">
+      <p class="kicker reveal" data-i18n="ct.kicker">Contacto</p>
+      <h2 class="h2 reveal" data-i18n="ct.title">¿Creamos<br>algo <em>juntos</em>?</h2>
+      <p class="body reveal" data-i18n="ct.sub">Cuéntame de tu marca y de tu producto, y te respondo con ideas para tus videos.</p>
+      <p class="mail reveal"><a href="mailto:mafer4bussiness@gmail.com?subject=Colaboraci%C3%B3n%20UGC" id="mailLink">mafer4bussiness@gmail.com</a></p>
       <div class="contact-cta reveal">
-        <a class="btn" href="mailto:mafer4bussiness@gmail.com?subject=Colaboraci%C3%B3n%20UGC"><span data-i18n="ct.write">Escríbeme :-)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <button class="btn btn-ghost" type="button" id="copyMail"><span data-i18n="ct.copy">Copiar correo</span></button>
+        <a class="btn" href="mailto:mafer4bussiness@gmail.com?subject=Colaboraci%C3%B3n%20UGC" data-i18n="ct.write">Escríbeme</a>
+        <button class="btn btn-line" type="button" id="copyMail" data-i18n="ct.copy">Copiar correo</button>
       </div>
-      <p class="mail reveal"><a class="mail-link" href="mailto:mafer4bussiness@gmail.com?subject=Colaboraci%C3%B3n%20UGC" id="mailLink">mafer4bussiness@gmail.com</a></p>
     </div>
-    <figure class="contact-ph reveal">
-      <img src="assets/img/me_cafe.jpg" alt="Mafer Montoya en una cafetería con su laptop" width="1600" height="900" loading="lazy" decoding="async">
-      <figcaption><span data-i18n="ct.cap">¿lo platicamos con un café?</span> <i aria-hidden="true">✦</i></figcaption>
-    </figure>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-inner">
-    <p class="foot-name"><span class="foot-caps">Mafer</span> <span class="foot-script">Montoya</span></p>
-    <p class="foot-row mono">
-      <span>© <span id="year">2026</span> Mafer Montoya</span>
-      <span class="eqn" data-i18n="foot.eqn">lim<sub>t→∞</sub> curiosidad(t) = contenido</span>
-      <span data-i18n="foot.made">Hecho a mano con HTML, café y un poco de cálculo.</span>
-    </p>
-  </div>
+  <p class="foot-name">Mafer Montoya</p>
+  <p class="foot-small">UGC · Tech · <span data-i18n="foot.beauty">Belleza</span> · Lifestyle — © <span id="year">2026</span></p>
 </footer>
 
-<div class="coords mono" id="coords" aria-hidden="true">(x, y) = (0.000, 0.000)</div>
-
-<!-- VIEWER -->
-<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-hidden="true">
+<!-- VISOR -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="vTitle">
   <div class="viewer-bg" data-close></div>
   <div class="viewer-box">
-    <button class="viewer-close" type="button" data-close data-i18n-aria="aria.close" aria-label="cerrar">×</button>
+    <button class="viewer-close" type="button" data-close data-i18n-aria="aria.close" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
     <div class="viewer-media">
-      <div class="phone phone-view">
-        <div class="screen">
-          <video id="vPlayer" playsinline preload="metadata"></video>
-          <button class="vbig" id="vBig" type="button" aria-label="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-        </div>
-        <span class="island" aria-hidden="true"></span>
-      </div>
-      <div class="vbar">
-        <button type="button" id="vPlay" class="vbtn" aria-label="play/pause"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-        <div class="scrub" id="vScrub">
-          <img id="vBarcode" alt="">
-          <div class="scrub-cuts" id="vCuts"></div>
-          <div class="scrub-fill" id="vFill"></div>
-          <div class="scrub-head" id="vHead"></div>
-        </div>
-        <span class="vtime mono" id="vTime">0:00</span>
-      </div>
-      <p class="vcap" id="vCap" aria-live="polite"></p>
+      <video id="vPlayer" playsinline controls preload="metadata"></video>
     </div>
-    <aside class="viewer-info">
-      <div class="vnav"><p class="kicker mono" id="vKicker"></p><span class="vnav-btns"><span class="mono vidx" id="vIdx"></span><button type="button" class="vbtn" id="vPrev" data-i18n-aria="aria.prev" aria-label="video anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="vbtn" id="vNext" data-i18n-aria="aria.next" aria-label="siguiente video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></span></div>
+    <div class="viewer-info">
+      <p class="kicker" id="vCat"></p>
       <h3 class="vtitle" id="vTitle"></h3>
       <p class="vsum" id="vSum"></p>
-      <dl class="vstats" id="vStats"></dl>
-      <div class="transcript">
-        <p class="mono tlabel" data-i18n="v.transcript">Transcripción</p>
-        <ol id="vTranscript"></ol>
-      </div>
-    </aside>
+      <p class="vcap" id="vCap" aria-live="polite"></p>
+    </div>
   </div>
 </div>
 
 <script src="js/data.js"></script>
 <script src="js/i18n.js"></script>
-<script src="js/rose.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
