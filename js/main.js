@@ -175,12 +175,12 @@
           <video muted loop playsinline preload="none" data-src="${A}preview/${v.slug}.mp4"></video>
           <div class="tile-top"><span class="mono">${String(n).padStart(2, '0')}</span>${dur ? `<span class="mono">${dur}</span>` : ''}</div>
           <span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-          <div class="tile-bot">
-            <p class="cat mono">${esc(L(PF.cats[v.cat]))}<span class="fmt"> · ${esc(L(v.fmt))}</span></p>
-            <h3>${esc(L(v.title))}</h3>
-            <p class="stats mono">${cpm}${shot}</p>
-          </div>
-          <div class="tile-bar"><img src="${A}img/${v.slug}_barcode_thin.png" alt="" loading="lazy" onerror="this.remove()"></div>
+        </div>
+        <div class="tile-bar"><img src="${A}img/${v.slug}_barcode_thin.png" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="tile-bot">
+          <p class="cat mono">${esc(L(PF.cats[v.cat]))}<span class="fmt"> · ${esc(L(v.fmt))}</span></p>
+          <h3>${esc(L(v.title))}</h3>
+          <p class="stats mono">${cpm}${shot}</p>
         </div>
       </article>`;
     }).join('');
@@ -465,17 +465,17 @@
     const dur = AN.dur;
     const defs = el('defs', {}, svg);
     const g1 = el('linearGradient', {id: 'gMot', x1: 0, x2: 0, y1: 0, y2: 1}, defs);
-    el('stop', {offset: 0, 'stop-color': '#B9A6FF', 'stop-opacity': .75}, g1);
-    el('stop', {offset: 1, 'stop-color': '#B9A6FF', 'stop-opacity': .04}, g1);
+    el('stop', {offset: 0, 'stop-color': '#E58FA4', 'stop-opacity': .8}, g1);
+    el('stop', {offset: 1, 'stop-color': '#E58FA4', 'stop-opacity': .06}, g1);
     const g2 = el('linearGradient', {id: 'gVoz', x1: 0, x2: 1, y1: 0, y2: 0}, defs);
-    el('stop', {offset: 0, 'stop-color': '#F7B9CF'}, g2);
-    el('stop', {offset: .6, 'stop-color': '#F2A7C3'}, g2);
-    el('stop', {offset: 1, 'stop-color': '#C9B2FF'}, g2);
-    for (const k in TR) el('line', {x1: 0, x2: 1000, y1: TR[k][1] + 3, y2: TR[k][1] + 3, stroke: 'rgba(246,239,234,.07)', 'vector-effect': 'non-scaling-stroke'}, svg);
+    el('stop', {offset: 0, 'stop-color': '#7A2238'}, g2);
+    el('stop', {offset: .6, 'stop-color': '#B5485F'}, g2);
+    el('stop', {offset: 1, 'stop-color': '#D98A9B'}, g2);
+    for (const k in TR) el('line', {x1: 0, x2: 1000, y1: TR[k][1] + 3, y2: TR[k][1] + 3, stroke: 'rgba(58,26,34,.09)', 'vector-effect': 'non-scaling-stroke'}, svg);
     if (!d) return;
     const cuts = cutsOf(d);
     const gc = el('g', {}, svg);
-    cuts.forEach((t, i) => el('line', {x1: 1000 * t / dur, x2: 1000 * t / dur, y1: TR.cuts[0] + (i % 2 ? 10 : 0), y2: TR.cuts[1], stroke: '#7FE3FF', 'stroke-width': 1.4, 'stroke-opacity': .85, 'vector-effect': 'non-scaling-stroke'}, gc));
+    cuts.forEach((t, i) => el('line', {x1: 1000 * t / dur, x2: 1000 * t / dur, y1: TR.cuts[0] + (i % 2 ? 10 : 0), y2: TR.cuts[1], stroke: '#6E1F33', 'stroke-width': 1.4, 'stroke-opacity': .8, 'vector-effect': 'non-scaling-stroke'}, gc));
     const m = series(d.motion, 0.2);
     el('path', {d: areaPath(m.a, m.dt, dur, TR.motion[0], TR.motion[1]), fill: 'url(#gMot)'}, svg);
     const vz = series(d.voice_env || d.voice, 0.1);
@@ -487,13 +487,13 @@
       const on = i < f.a.length && f.a[i] > 0.5;
       if (on && st < 0) st = i;
       if (!on && st >= 0) {
-        el('rect', {x: 1000 * st * f.dt / dur, y: TR.face[0], width: Math.max(1, 1000 * (i - st) * f.dt / dur), height: TR.face[1] - TR.face[0], rx: 3, fill: '#EAC98F', 'fill-opacity': .82}, gf);
+        el('rect', {x: 1000 * st * f.dt / dur, y: TR.face[0], width: Math.max(1, 1000 * (i - st) * f.dt / dur), height: TR.face[1] - TR.face[0], rx: 3, fill: '#C9A063', 'fill-opacity': .85}, gf);
         st = -1;
       }
     }
     el('image', {href: A + 'img/' + s + '_barcode.png', x: 0, y: TR.color[0], width: 1000, height: TR.color[1] - TR.color[0], preserveAspectRatio: 'none'}, svg);
-    AN.hover = el('line', {x1: 0, x2: 0, y1: 0, y2: 330, stroke: 'rgba(246,239,234,.35)', 'stroke-dasharray': '3 4', 'vector-effect': 'non-scaling-stroke', opacity: 0}, svg);
-    AN.head = el('line', {x1: 0, x2: 0, y1: 0, y2: 330, stroke: '#F6EFEA', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke'}, svg);
+    AN.hover = el('line', {x1: 0, x2: 0, y1: 0, y2: 330, stroke: 'rgba(58,26,34,.35)', 'stroke-dasharray': '3 4', 'vector-effect': 'non-scaling-stroke', opacity: 0}, svg);
+    AN.head = el('line', {x1: 0, x2: 0, y1: 0, y2: 330, stroke: '#C95377', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke'}, svg);
     AN.series = {m, vz, f, cuts};
   }
   function selectAna(slug, autoplay) {
@@ -578,39 +578,35 @@
       '',
       `mafer = ${f('Creator')}(`,
       `    name=${q('Mafer Montoya')},`,
-      `    studies=${q('Data Science & Mathematics @ Tec de Monterrey')},`,
-      `    niche=[${q('apps')}, ${q('AI')}, ${q('smartphones')}, ${q('fintech')}],`,
+      `    degree=${q('Data Science & Mathematics')},`,
+      `    school=${q('Tec de Monterrey')},`,
+      `    niche=[${q('apps')}, ${q('AI')},`,
+      `           ${q('phones')}, ${q('fintech')}],`,
       `    language=${q('es-MX')},`,
-      `    superpower=${q('explaining tech without the jargon')},`,
+      `    superpower=${q('tech without the jargon')},`,
       `)`,
       '',
-      `mafer.${f('make')}(video, hooks=${p('3')}, captions=${p('True')})  ${c('ships tested')}`
+      c('tested before filming'),
+      `mafer.${f('make')}(video, hooks=${p('3')}, captions=${p('True')})`
     ] : [
       c('creadora.py — n = 1'),
       `${k('from')} tec ${k('import')} ${f('CienciaDeDatos')}, ${f('Matematicas')}`,
       '',
       `mafer = ${f('Creadora')}(`,
       `    nombre=${q('Mafer Montoya')},`,
-      `    estudia=${q('Ciencia de Datos y Matemáticas @ Tec de Monterrey')},`,
-      `    nicho=[${q('apps')}, ${q('IA')}, ${q('smartphones')}, ${q('fintech')}],`,
+      `    carrera=${q('Ciencia de Datos y Matemáticas')},`,
+      `    escuela=${q('Tec de Monterrey')},`,
+      `    nicho=[${q('apps')}, ${q('IA')},`,
+      `           ${q('celulares')}, ${q('fintech')}],`,
       `    idioma=${q('es-MX')},`,
-      `    superpoder=${q('explicar tecnología sin tecnicismos')},`,
+      `    superpoder=${q('tecnología sin tecnicismos')},`,
       `)`,
       '',
-      `mafer.${f('crear')}(video, ganchos=${p('3')}, subtitulos=${p('True')})  ${c('probado antes de grabar')}`
+      c('probado antes de grabar'),
+      `mafer.${f('crear')}(video, ganchos=${p('3')}, subtitulos=${p('True')})`
     ];
     $('#codeBlock').innerHTML = lines.join('\n');
   }
-  (function portrait() {
-    const v = $('#portraitLoop');
-    if (!v) return;
-    new IntersectionObserver(es => {
-      if (es[0].isIntersecting) {
-        if (!v.src) v.src = A + 'img/portrait_loop.mp4';
-        if (!reduce) v.play().catch(() => {});
-      } else v.pause();
-    }, {threshold: .2}).observe(v);
-  })();
 
   /* ---------- hero reel ---------- */
   (function reel() {

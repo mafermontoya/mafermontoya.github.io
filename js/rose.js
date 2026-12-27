@@ -34,19 +34,20 @@
     W = b.width; H = b.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     small = W < 900;
-    avoid = Array.from(hero.querySelectorAll('.hero-copy > *, .anno, .phone')).map(el => {
+    avoid = Array.from(hero.querySelectorAll('.hero-copy > *, .sticker, .ph-hero, .phone')).map(el => {
       const r = el.getBoundingClientRect();
       return [r.left - b.left - 14, r.top - b.top - 12, r.right - b.left + 14, r.bottom - b.top + 12];
     });
-    const ph = hero.querySelector('.phone');
+    const ph = hero.querySelector('.collage');
     if (ph && !small) {
       const p = ph.getBoundingClientRect();
       cx = p.left - b.left + p.width / 2;
       cy = p.top - b.top + p.height / 2;
-      R = Math.min(W * 0.31, H * 0.5);
+      R = Math.min(W * 0.25, H * 0.43);
     } else {
-      cx = W * 0.5; cy = H * (small ? 0.3 : 0.5);
-      R = Math.min(W * 0.62, H * 0.36);
+      const c = ph ? ph.getBoundingClientRect() : null;
+      cx = W * 0.5; cy = c ? c.top - b.top + c.height * 0.45 : H * 0.3;
+      R = Math.min(W * 0.52, H * 0.3);
     }
   }
 
@@ -59,7 +60,7 @@
     ctx.save();
     ctx.translate(cx, cy);
     ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(246,239,234,0.06)';
+    ctx.strokeStyle = 'rgba(110,31,51,0.07)';
     for (let i = 1; i <= 4; i++) { ctx.beginPath(); ctx.arc(0, 0, R * i / 4, 0, TAU); ctx.stroke(); }
     ctx.setLineDash([2, 6]);
     for (let i = 0; i < 12; i++) {
@@ -67,7 +68,7 @@
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * R * 1.08, Math.sin(a) * R * 1.08); ctx.stroke();
     }
     ctx.setLineDash([]);
-    ctx.fillStyle = 'rgba(246,239,234,0.26)';
+    ctx.fillStyle = 'rgba(110,31,51,0.38)';
     ctx.font = '500 11px "JetBrains Mono", monospace';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (small) { ctx.restore(); return; }
@@ -83,9 +84,9 @@
 
   function curve(k, turns, rot, alpha, width, steps) {
     const g = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-    g.addColorStop(0, `rgba(242,167,195,${alpha})`);
-    g.addColorStop(0.55, `rgba(185,166,255,${alpha})`);
-    g.addColorStop(1, `rgba(127,227,255,${alpha * 0.8})`);
+    g.addColorStop(0, `rgba(110,31,51,${alpha})`);
+    g.addColorStop(0.55, `rgba(214,120,142,${alpha})`);
+    g.addColorStop(1, `rgba(196,154,92,${alpha})`);
     ctx.strokeStyle = g; ctx.lineWidth = width;
     ctx.beginPath();
     for (let i = 0; i <= steps; i++) {
@@ -118,22 +119,19 @@
     grid();
     const rot = reduce ? 0 : t * 0.035;
     const steps = small ? 1400 : 2600;
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalCompositeOperation = 'source-over';
     const ribbons = small ? 3 : 5;
     for (let j = 0; j < ribbons; j++) {
       const off = (j - (ribbons - 1) / 2) * 0.0035;
-      curve(k + off, turns, rot + off * 2, j === (ribbons - 1) / 2 ? 0.34 : 0.1, j === (ribbons - 1) / 2 ? 1.2 : 0.8, steps);
+      curve(k + off, turns, rot + off * 2, j === (ribbons - 1) / 2 ? 0.42 : 0.12, j === (ribbons - 1) / 2 ? 1.3 : 0.8, steps);
     }
     if (!reduce) {
       const span = TAU * turns;
       const th = (t * 0.55) % span;
       const r = Math.cos(k * th) * R;
       const x = cx + r * Math.cos(th + rot), y = cy + r * Math.sin(th + rot);
-      const gl = ctx.createRadialGradient(x, y, 0, x, y, 16);
-      gl.addColorStop(0, 'rgba(255,240,246,0.95)');
-      gl.addColorStop(0.25, 'rgba(242,167,195,0.55)');
-      gl.addColorStop(1, 'rgba(242,167,195,0)');
-      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y, 16, 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(255,253,251,0.95)'; ctx.beginPath(); ctx.arc(x, y, 5, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#6E1F33'; ctx.beginPath(); ctx.arc(x, y, 3, 0, TAU); ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
     cx = ox; cy = oy;
