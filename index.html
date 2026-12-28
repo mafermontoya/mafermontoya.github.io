@@ -31,6 +31,7 @@
   <nav class="nav-links" aria-label="Secciones">
     <a href="#about" data-i18n="nav.about">Sobre mí</a>
     <a href="#work" data-i18n="nav.work">Trabajo</a>
+    <a href="#analysis" data-i18n="nav.analysis">Análisis</a>
     <a href="#services" data-i18n="nav.services">Servicios</a>
     <a href="#contact" data-i18n="nav.contact">Contacto</a>
   </nav>
@@ -89,6 +90,41 @@
       <button type="button" data-f="beauty" aria-pressed="false" data-i18n="tab.beauty">Belleza</button>
     </div>
     <ul class="grid" id="grid"></ul>
+  </div>
+</section>
+
+<!-- ANÁLISIS -->
+<section class="section ana" id="analysis">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker reveal" data-i18n="ana.kicker">Análisis</p>
+      <h2 class="h2 reveal" data-i18n="ana.title">Cada segundo tiene una <em>razón</em></h2>
+      <p class="sec-sub reveal" data-i18n="ana.sub">Como estudio Ciencia de Datos, medí mis propios videos cuadro por cuadro: cuándo salgo yo, cada cuánto cambia la toma y cómo va mi voz.</p>
+    </header>
+    <div class="ana-pick reveal" id="anaPick" role="group" aria-label="Elegir video" data-i18n-aria="aria.pick"></div>
+    <div class="ana-grid reveal">
+      <div class="ana-media">
+        <video id="anaVideo" muted playsinline loop preload="none"></video>
+        <button type="button" class="ana-sound" id="anaSound" aria-pressed="false" aria-label="Activar sonido">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/></svg>
+        </button>
+      </div>
+      <div class="ana-panel">
+        <dl class="ana-kpis" id="anaKpis"></dl>
+        <div class="ana-tl" id="anaTl">
+          <div class="ana-row" data-k="strip"><span class="ana-lab" data-i18n="ana.t.strip">Lo que se ve</span><div class="ana-trk"><canvas id="anaStrip"></canvas></div></div>
+          <div class="ana-row" data-k="face"><span class="ana-lab"><span data-i18n="ana.t.face">Mi cara</span><i class="ana-dot" aria-hidden="true"></i></span><div class="ana-trk"><svg id="anaFace" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+          <div class="ana-row" data-k="cuts"><span class="ana-lab" data-i18n="ana.t.cuts">Cortes</span><div class="ana-trk"><svg id="anaCuts" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+          <div class="ana-row" data-k="voice"><span class="ana-lab" data-i18n="ana.t.voice">Voz</span><div class="ana-trk"><svg id="anaVoice" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+          <div class="ana-row" data-k="motion"><span class="ana-lab" data-i18n="ana.t.motion">Movimiento</span><div class="ana-trk"><svg id="anaMotion" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+          <div class="ana-row ana-axis-row"><span class="ana-lab"></span><div class="ana-axis" id="anaAxis"></div></div>
+          <div class="ana-hit" id="anaHit" aria-hidden="true"><i class="ana-head" id="anaHead"></i><i class="ana-hov" id="anaHov"></i><span class="ana-tip" id="anaTip"></span></div>
+        </div>
+        <p class="ana-hint" data-i18n="ana.hint">Toca la gráfica para saltar a ese segundo.</p>
+        <p class="ana-note" data-i18n="ana.note">Medido con Python y visión por computadora: reconocimiento facial para contar solo mi cara (no la de las famosas de los clips), detección de escenas para los cortes, diferencia entre cuadros para el movimiento y energía RMS para la voz.</p>
+      </div>
+    </div>
+    <p class="ana-all reveal" id="anaAll"></p>
   </div>
 </section>
 

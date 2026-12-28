@@ -23,6 +23,17 @@
     'tab.all': 'All',
     'tab.tech': 'Tech',
     'tab.beauty': 'Beauty',
+    'nav.analysis': 'Analysis',
+    'ana.kicker': 'Analysis',
+    'ana.title': 'Every second has a <em>reason</em>',
+    'ana.sub': 'As a Data Science student, I measured my own videos frame by frame: when I’m on camera, how often the shot changes and how my voice flows.',
+    'ana.t.strip': 'On screen',
+    'ana.t.face': 'My face',
+    'ana.t.cuts': 'Cuts',
+    'ana.t.voice': 'Voice',
+    'ana.t.motion': 'Motion',
+    'ana.note': 'Measured with Python and computer vision: face recognition so only my face counts (not the celebrities in the clips), scene detection for cuts, frame differencing for motion and RMS energy for voice.',
+    'ana.hint': 'Tap the chart to jump to that second.',
     'svc.kicker': 'Services',
     'svc.title': 'What I <em>do</em>',
     'svc.sub': 'Vertical content for TikTok, Reels, Shorts and ads, ready to post.',
@@ -43,11 +54,23 @@
   };
 
   const UI = {
-    es: { copied: '¡Copiado!', watch: 'Ver video' },
-    en: { copied: 'Copied!', watch: 'Watch video' }
+    es: {
+      copied: '¡Copiado!', watch: 'Ver video',
+      kFace: 'de tiempo a cuadro', kShot: 'promedio por toma', kFirst: 'primer corte', kWpm: 'palabras por minuto',
+      shot: 'toma', onCam: 'a cuadro', soundOn: 'Activar sonido', soundOff: 'Silenciar',
+      nums: ['cero', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte'],
+      all: 'En mis {n} videos salgo a cuadro el {f} del tiempo y la toma cambia cada {s} en promedio.'
+    },
+    en: {
+      copied: 'Copied!', watch: 'Watch video',
+      kFace: 'of the time on camera', kShot: 'average shot length', kFirst: 'first cut', kWpm: 'words per minute',
+      shot: 'shot', onCam: 'on camera', soundOn: 'Turn sound on', soundOff: 'Mute',
+      nums: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'],
+      all: 'Across my {n} videos I’m on camera {f} of the time and the shot changes every {s} on average.'
+    }
   };
 
-  const ARIA = { 'aria.close': 'Close', 'aria.filter': 'Filter videos' };
+  const ARIA = { 'aria.close': 'Close', 'aria.filter': 'Filter videos', 'aria.pick': 'Choose a video' };
   const nodes = Array.from(document.querySelectorAll('[data-i18n]'));
   const ES = {};
   nodes.forEach(n => { ES[n.dataset.i18n] = n.innerHTML; });
