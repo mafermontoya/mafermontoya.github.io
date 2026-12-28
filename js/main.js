@@ -35,7 +35,7 @@
       <li class="card" style="transition-delay:${(i % 3) * 70}ms">
         <button type="button" data-slug="${v.slug}" aria-label="${T('watch')}: ${I18N.pick(v.title)}">
           <div class="cover">
-            <img src="assets/poster/${v.slug}_cover.jpg" alt="" width="720" height="900" loading="lazy" decoding="async">
+            <img src="assets/poster/${v.slug}_mini.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
           </div>
           <p class="card-cat">${I18N.pick(PF.cats[v.cat])}</p>
