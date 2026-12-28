@@ -1,5 +1,6 @@
 (function () {
   const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
   const PF = window.PF;
   const T = k => I18N.t(k);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,6 +11,12 @@
   function navState() { nav.classList.toggle('solid', scrollY > hero.offsetHeight - 80); }
   addEventListener('scroll', navState, {passive: true});
   addEventListener('resize', navState);
+  const menuBtn = $('#menuBtn');
+  function setMenu(open) { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); }
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $('#navLinks').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) setMenu(false); });
   navState();
 
   /* aparecer al hacer scroll */
@@ -41,7 +48,17 @@
           <p class="card-cat">${I18N.pick(PF.cats[v.cat])}</p>
           <h3 class="card-title">${I18N.pick(v.short || v.title)}</h3>
         </button>
-      </li>`).join('');
+      </li>`).join('') + `
+      <li class="card card-cta" style="transition-delay:${(list().length % 3) * 70}ms">
+        <a href="#contact">
+          <div class="cta-box">
+            <span class="cta-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+            <p class="cta-k">${T('ctaK')}</p>
+            <p class="cta-t">${T('ctaT')}</p>
+            <span class="cta-go">${T('ctaGo')}</span>
+          </div>
+        </a>
+      </li>`;
     grid.querySelectorAll('.card').forEach(watch);
   }
   const tabs = $('#tabs');
@@ -135,7 +152,7 @@
   const AN = {
     sec: $('#analysis'), grid: $('.ana-grid'), pick: $('#anaPick'), vid: $('#anaVideo'), sound: $('#anaSound'),
     kpis: $('#anaKpis'), tl: $('#anaTl'), hit: $('#anaHit'), head: $('#anaHead'), hov: $('#anaHov'), tip: $('#anaTip'),
-    strip: $('#anaStrip'), axis: $('#anaAxis'), all: $('#anaAll'), faceRow: $('#anaTl [data-k="face"]'),
+    strip: $('#anaStrip'), axis: $('#anaAxis'), stats: $$('#anaStats [data-k]'), faceRow: $('#anaTl [data-k="face"]'),
     data: null, slug: PF.featured || PF.videos[0].slug, img: null, inView: false, raf: 0, loading: null, drag: false
   };
   const cur = () => AN.data && AN.data.videos[AN.slug];
@@ -159,10 +176,32 @@
         `<button type="button" data-slug="${v.slug}" aria-pressed="${v.slug === AN.slug}">${I18N.pick(v.tag || v.short || v.title)}</button>`
       ).join('') + '</div>').join('');
   }
+  function statVals() {
+    const m = AN.data.meta, vs = Object.values(AN.data.videos);
+    const dur = vs.reduce((a, v) => a + v.dur, 0);
+    return {videos: m.videos, face_pct: m.face_pct, shot: m.shot, wpm: dur ? vs.reduce((a, v) => a + v.wpm * v.dur, 0) / dur : 0};
+  }
   function renderAll() {
-    const m = AN.data && AN.data.meta;
-    if (!m) return;
-    AN.all.innerHTML = T('all').replace('{n}', (T('nums') || [])[m.videos] || `<em>${m.videos}</em>`).replace('{f}', `<em>${m.face_pct}%</em>`).replace('{s}', `<em>${fix(m.shot, 1)} s</em>`);
+    if (!AN.data) return;
+    const vals = statVals();
+    AN.stats.forEach(el => {
+      const v = vals[el.dataset.k];
+      if (v == null) return;
+      el.dataset.v = v;
+      if (!AN.counting) el.textContent = fix(v, +el.dataset.d);
+    });
+  }
+  function countStats() {
+    if (reduced) return;
+    const t0 = performance.now(), D = 1400;
+    AN.stats.forEach(el => { if (!el.dataset.v) el.dataset.v = parseFloat(el.textContent) || 0; el.textContent = fix(0, +el.dataset.d); });
+    AN.counting = true;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
+      AN.stats.forEach(el => { el.textContent = fix(+el.dataset.v * e, +el.dataset.d); });
+      if (p < 1) requestAnimationFrame(step); else AN.counting = false;
+    };
+    requestAnimationFrame(step);
   }
   function renderKpis(animate) {
     const d = cur();
@@ -323,6 +362,8 @@
   }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(es => { if (es[0].isIntersecting) loadAna(); }, {rootMargin: '900px 0px'}).observe(AN.sec);
+    const so = new IntersectionObserver(es => { if (es[0].isIntersecting) { so.disconnect(); countStats(); } }, {threshold: .6});
+    so.observe($('#anaStats'));
     new IntersectionObserver(es => {
       AN.inView = es[0].isIntersecting;
       if (canPlay() && AN.data) AN.vid.play().catch(() => {}); else if (!AN.inView) AN.vid.pause();
