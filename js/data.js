@@ -3,15 +3,18 @@
    Cuando tengas más videos, ponlo en false y agrega los nuevos a `videos`. */
 window.PF = {
   showDemoRepeats: false,
-  repeats: ['iphone', 'refri', 'camara', 'banco'],
+  repeats: ['lens', 'insta', 'teclado', 'yallegue'],
   email: 'mafer4bussiness@gmail.com',
-  featured: 'refri',
+  featured: 'lens',
   cats: {
     ia:         {es: 'IA',               en: 'AI'},
     smartphone: {es: 'Smartphone',       en: 'Smartphone'},
     fotografia: {es: 'Fotografía móvil', en: 'Mobile photo'},
-    navegacion: {es: 'Navegación',       en: 'Navigation'},
-    fintech:    {es: 'Fintech',          en: 'Fintech'},
+    bienestar:  {es: 'Bienestar digital', en: 'Digital wellbeing'},
+    busqueda:   {es: 'Búsqueda visual',  en: 'Visual search'},
+    privacidad: {es: 'Privacidad',       en: 'Privacy'},
+    seguridad:  {es: 'Seguridad',        en: 'Safety'},
+    productividad: {es: 'Productividad', en: 'Productivity'},
     cuidado:    {es: 'Cuidado personal', en: 'Personal care'},
     labios:     {es: 'Labios',           en: 'Lips'},
     maquillaje: {es: 'Maquillaje',       en: 'Makeup'},
@@ -19,6 +22,41 @@ window.PF = {
     pestanas:   {es: 'Pestañas',         en: 'Lashes'}
   },
   videos: [
+    {
+      slug: 'lens', group: 'tech', cat: 'busqueda',
+      tag:   {es: 'Google Lens', en: 'Google Lens'},
+      fmt:   {es: 'Storytime · tutorial', en: 'Storytime · tutorial'},
+      title: {es: 'Encontré los tenis del aparador con una foto', en: 'I found the shop-window sneakers with one photo'},
+      sum:   {es: 'La tienda estaba cerrada y no se veía la marca: con Google Lens supe cuáles eran, dónde los venden y a qué precio.', en: 'The store was closed and there was no brand in sight: Google Lens told me what they were, where to buy them and for how much.'}
+    },
+    {
+      slug: 'insta', group: 'tech', cat: 'privacidad',
+      tag:   {es: 'Instagram', en: 'Instagram'},
+      fmt:   {es: 'Ciencia de datos · investigación', en: 'Data science · deep dive'},
+      title: {es: 'Le pedí a Instagram todos mis datos', en: 'I asked Instagram for all my data'},
+      sum:   {es: 'Como estudiante de ciencia de datos, descargué todo lo que Instagram sabe de mí, paso a paso. Spoiler: cree que me gusta pescar.', en: 'As a data science student, I downloaded everything Instagram knows about me, step by step. Spoiler: it thinks I love fishing.'}
+    },
+    {
+      slug: 'teclado', group: 'tech', cat: 'smartphone',
+      tag:   {es: 'Teclado del iPhone', en: 'iPhone keyboard'},
+      fmt:   {es: 'Hack · tutorial', en: 'Hack · tutorial'},
+      title: {es: 'Tu teclado se vuelve trackpad', en: 'Your keyboard turns into a trackpad'},
+      sum:   {es: 'Deja presionada la barra espaciadora y mueve el cursor sin picarle mil veces, más un atajo que escribe tu correo completo.', en: 'Hold the space bar to move the cursor without tapping a thousand times, plus a shortcut that types your full email.'}
+    },
+    {
+      slug: 'yallegue', group: 'tech', cat: 'seguridad',
+      tag:   {es: 'Mensajes · Reporte', en: 'Messages · Check In'},
+      fmt:   {es: 'Storytime · seguridad', en: 'Storytime · safety'},
+      title: {es: 'El “ya llegué” que se manda solito', en: 'The “I’m home” text that sends itself'},
+      sum:   {es: 'Con Reporte en Mensajes mi amiga sabe que llegué sin que yo escriba nada, y con WhatsApp también funciona con Android.', en: 'With Check In in Messages my friend knows I got home without me typing a thing, and WhatsApp covers Android too.'}
+    },
+    {
+      slug: 'escaner', group: 'tech', cat: 'productividad',
+      tag:   {es: 'Notas · Escáner', en: 'Notes · Scanner'},
+      fmt:   {es: 'Tutorial paso a paso', en: 'Step-by-step tutorial'},
+      title: {es: 'Adiós papelería: escanea con tu iPhone', en: 'Bye, print shop: scan with your iPhone'},
+      sum:   {es: 'Firmé y mandé mi contrato de renta desde la cama en dos minutos: la app de Notas escanea, endereza y te da el PDF.', en: 'I signed and sent my lease from bed in two minutes: the Notes app scans, straightens and hands you the PDF.'}
+    },
     {
       slug: 'refri', group: 'tech', cat: 'ia',
       tag:   {es: 'Refri + ChatGPT', en: 'Fridge + ChatGPT'},
@@ -39,20 +77,6 @@ window.PF = {
       fmt:   {es: 'Antes y después', en: 'Before & after'},
       title: {es: '3 ajustes de la cámara para fotos de atardecer', en: '3 camera settings for better sunsets'},
       sum:   {es: 'Cuadrícula, nivel y exposición: atardeceres derechos y sin quemarse, con el cel que ya tienes.', en: 'Grid, level and exposure: straight, un-blown sunsets with the phone you already have.'}
-    },
-    {
-      slug: 'maps', group: 'tech', cat: 'navegacion',
-      tag:   {es: 'Google Maps', en: 'Google Maps'},
-      fmt:   {es: 'Problema → solución', en: 'Problem → solution'},
-      title: {es: 'Google Maps sin conexión antes de salir a carretera', en: 'Google Maps offline before a road trip'},
-      sum:   {es: 'El mapa se quedó en blanco en plena carretera. Así descargas tu zona para que no te pase.', en: 'My map went blank mid-highway. Here is how to download your area so it never happens to you.'}
-    },
-    {
-      slug: 'banco', group: 'tech', cat: 'fintech',
-      tag:   {es: 'App del banco', en: 'Banking app'},
-      fmt:   {es: 'Storytime · recorrido por la app', en: 'Storytime · app walkthrough'},
-      title: {es: 'Aparté el dinero del concierto en la app de mi banco', en: 'I saved for concert tickets in my bank app'},
-      sum:   {es: 'Me quedé sin boletos una vez. Esta vez separé el dinero con los apartados de mi app y llegué lista.', en: 'I missed out on tickets once. This time I set the money aside with my bank app’s savings pockets.'}
     },
     {
       slug: 'touchland', group: 'beauty', cat: 'cuidado',
